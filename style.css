@@ -4,7 +4,24 @@
     --primary-text: #fdf0d5;
     --secondary: #0077b6;
     --highlight: #caf0f8;
+    --accent: #ee9b00;
+    --link-hover: #fcbf49;
+    --surface: #07415b;
+    --border: #39728a;
     --page-margin: 6rem;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+    --primary-bg: #f6f3ef;
+    --secondary-bg: #536b75;
+    --primary-text: #18323f;
+    --secondary: #0b6688;
+    --highlight: #003049;
+    --accent: #9b5700;
+    --link-hover: #673900;
+    --surface: #ffffff;
+    --border: #b6c8cf;
 }
 
 * {
@@ -13,6 +30,7 @@
 
 html {
     scroll-behavior: smooth;
+    color-scheme: dark;
 }
 
 body {
@@ -23,6 +41,7 @@ body {
     margin: 0 auto;
     padding: 2rem 1.25rem;
     line-height: 1.6;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 img {
     display: block;
@@ -42,7 +61,7 @@ a {
 }
 
 a:hover {
-    color: #fcbf49;
+    color: var(--link-hover);
     text-decoration: underline;
 }
 
@@ -63,12 +82,12 @@ a:focus-visible {
   }
   
   a {
-    color: #ee9b00;
+    color: var(--accent);
   }
 
   a:hover {
     text-decoration: underline;
-    color:#fcbf49;
+    color: var(--link-hover);
   }
 
  h2 {
@@ -148,15 +167,59 @@ img:hover {
   footer {
     margin-top: 4rem;
     padding-top: 1rem;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--border);
     font-size: 0.875rem;
     color: var(--secondary-bg);
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--primary-text);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--highlight);
+    outline-offset: 4px;
+  }
+
+  .theme-toggle-icon {
+    color: var(--accent);
+    font-size: 1.1rem;
+    line-height: 1;
   }
 
   .project-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
+}
+
+.project-card {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card h3 {
+    margin-top: 0;
 }
 
 /*Copilot prompt: "In style.css ONLY (do not touch index.html), check my mobile-first responsive layout for .project-grid. Start with a single column on small screens, then use a CSS Grid to expand to 2 columns at a tablet breakpoint and 3 columns at a desktop breakpoint. You should use minmax(0, 1fr) so the columns never overflow their container, and increase the gap between cards as the screen gets larger.*/
@@ -255,7 +318,10 @@ CSS diagnostics found no errors.*/
         scroll-behavior: auto;
     }
 
-    img {
+    img,
+    body,
+    .theme-toggle,
+    .project-card {
         transition: none;
     }
 }
