@@ -1,1 +1,2 @@
-# portfolio
+# Portfolio
+This is my portfolio site for MI 349. The site is hosted on Netlify at [schaedig-portfolio.netlify.app](https://schaedig-portfolio.netlify.app/). The Github repo contains all the necessary elements for the site, and it was validated using W3C.
