@@ -235,6 +235,27 @@ CSS diagnostics found no errors.*/
     width: 100%;
     object-fit: cover;
 }
+.process-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+}
+
+.process-gallery figure {
+    margin: 0;
+}
+
+.process-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.process-gallery figcaption {
+    font-size: 0.9rem;
+    margin-top: 0.4rem;
+}
 
 @media (min-width: 480px) {
     :root {
